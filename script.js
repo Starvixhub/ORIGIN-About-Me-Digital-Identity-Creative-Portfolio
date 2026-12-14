@@ -1,0 +1,7 @@
+const c=document.querySelector('.cursor'),d=document.querySelector('.dot'),core=document.querySelector('.core');
+addEventListener('mousemove',e=>{c.style.left=d.style.left=e.clientX+'px';c.style.top=d.style.top=e.clientY+'px';let x=(e.clientX/innerWidth-.5)*2,y=(e.clientY/innerHeight-.5)*2;if(core)core.style.transform=`translateY(-50%) rotateX(${y*-7}deg) rotateY(${x*9}deg)`});
+document.querySelectorAll('button,.cards article').forEach(x=>{x.onmouseenter=()=>{c.style.width='62px';c.style.height='62px'};x.onmouseleave=()=>{c.style.width='40px';c.style.height='40px'}});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||e.target.dataset.done)return;e.target.dataset.done=1;let n=+e.target.dataset.n,v=0,step=Math.max(1,Math.ceil(n/40));(function go(){v=Math.min(n,v+step);e.target.textContent=v;if(v<n)requestAnimationFrame(go)})()}),{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(x=>obs.observe(x));
+addEventListener('scroll',()=>{let y=scrollY;document.querySelector('.grid').style.transform=`translateY(${y*.08}px)`;document.querySelector('.heroText').style.transform=`translateY(${y*.12}px)`});
+document.querySelector('button').onclick=()=>scrollTo({top:0,behavior:'smooth'});
